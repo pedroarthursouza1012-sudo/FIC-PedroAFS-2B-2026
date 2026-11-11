@@ -12,37 +12,111 @@
     const intro = document.getElementById("intro");
     const introVideo = document.getElementById("introVideo");
     const site = document.querySelector(".site");
-    
-    const iniciarIntro = document.getElementById("iniciarIntro");
-    const introAssistida = localStorage.getItem("introAssistida");
 
+    
+    
+    const telaIdentificacao = document.getElementById("telaIdentificacao");
+    const inputNome = document.getElementById("nomeJogador");
+    const btnIdentificar = document.getElementById("btnIdentificar");
+
+    const iniciarIntro = document.getElementById("iniciarIntro");
+
+    let nomeSalvo = localStorage.getItem("jogadorNovaDex");
+    let introAssistida = localStorage.getItem("introAssistida");
+
+    // Começa escondendo o site
+    site.classList.remove("visivel");
+
+    // Verifica se já existe um nome salvo
+    if (nomeSalvo) {
+        inputNome.value = nomeSalvo;
+        telaIdentificacao.classList.add("escondida");
+    } else {
+        telaIdentificacao.classList.remove("escondida");
+    }
+
+    // FUNÇÃO PARA LIBERAR O SITE
+    function liberarSite() {
+        site.classList.add("visivel");
+    }
+
+    // FINALIZAR IDENTIFICAÇÃO
+    btnIdentificar.addEventListener("click", () => {
+
+        const nome = inputNome.value.trim();
+
+        if (!nome) {
+            alert("Digite seu nome, treinador!");
+            inputNome.focus();
+            return;
+        }
+
+        localStorage.setItem("jogadorNovaDex", nome);
+
+        telaIdentificacao.classList.add("saindo");
+
+        setTimeout(() => {
+
+            telaIdentificacao.classList.add("escondida");
+            telaIdentificacao.classList.remove("saindo");
+
+            liberarSite();
+
+        }, 400);
+
+    });
+
+    // VERIFICAR INTRO
     if (introAssistida) {
 
         intro.remove();
-        site.classList.add("visivel");
+
+        // Se já tem nome, libera diretamente
+        if (nomeSalvo) {
+            liberarSite();
+        }
 
     } else {
-    introVideo.addEventListener("ended", () => {
-        localStorage.setItem("introAssistida", "true");
 
-        intro.classList.add("finalizando");
+        introVideo.addEventListener("ended", () => {
 
-        site.classList.add("visivel");
+            localStorage.setItem("introAssistida", "true");
 
-        setTimeout(() => {
-            intro.remove();
-        }, 1000);
-    });
+            intro.classList.add("finalizando");
+
+            setTimeout(() => {
+
+                intro.remove();
+
+                // Se não tem nome, abre identificação
+                if (!localStorage.getItem("jogadorNovaDex")) {
+                    telaIdentificacao.classList.remove("escondida");
+                } else {
+                    liberarSite();
+                }
+
+            }, 1000);
+
+        });
 
     }
+
+    // BOTÃO DA INTRO
     iniciarIntro.addEventListener("click", async () => {
+
         try {
+
             await introVideo.play();
             iniciarIntro.remove();
+
         } catch (erro) {
+
             console.error("Não foi possível iniciar:", erro);
+
         }
+
     });
+
 
     // CONTADOR
     function atualizarContador(){

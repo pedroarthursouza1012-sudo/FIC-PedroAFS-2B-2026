@@ -16,6 +16,11 @@ const gameOverScreen = document.getElementById("gameOver");
 const pontuacaoFinal = document.getElementById("pontuacaoFinal");
 const jogarNovamente = document.getElementById("jogarNovamente");
 const dicaInicio = document.getElementById("dicaInicio");
+const nomeJogador = localStorage.getItem("jogadorNovaDex");
+if (!nomeJogador || !nomeJogador.trim()) {
+    alert("Identifique-se primeiro no NovaDex!");
+    window.location.replace("../CRUD/index.html");
+}
 
 /* ---------- Constantes: movimento ---------- */
 const FPS_REFERENCIA = 60;                                 
@@ -707,6 +712,32 @@ function iniciarJogo() {
     rafId = requestAnimationFrame(quadro);
 }
 
+async function salvarRecorde() {
+    if (!window.supabaseNovaDex) {
+        console.error("Supabase não foi conectado.");
+        return;
+    }
+
+    const pokemon = JSON.parse(
+        localStorage.getItem("pokemonSelecionado") || "null"
+    );
+
+    const nomePokemon = pokemon?.nome || pokemon?.name || null;
+
+    const { error } = await window.supabaseNovaDex
+        .rpc("salvar_recorde", {
+            p_nome: nomeJogador.trim(),
+            p_pontuacao: pontos,
+            p_pokemon: nomePokemon
+        });
+
+    if (error) {
+        console.error("Erro ao salvar recorde:", error);
+    } else {
+        console.log("Pontuação enviada ao ranking!");
+    }
+}
+
 function fimDeJogo() {
     if (estado !== "jogando") return;
 
@@ -719,6 +750,7 @@ function fimDeJogo() {
 
     pontuacaoFinal.textContent = pontos.toString().padStart(7, "0");
     gameOverScreen.classList.add("on");
+    salvarRecorde();
 }
 
 /** Interação válida (clique, espaço ou seta para cima). */
