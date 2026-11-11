@@ -67,7 +67,7 @@ a,button{
     background-color: rgb(56, 93, 196);
     box-shadow: 0 7px 0 rgb(22, 100, 202);
     animation: fade-in .9s ease;
-
+    margin-bottom: 1rem;
 }
 
 .play:hover{
@@ -90,6 +90,7 @@ a,button{
     background-color: rgb(196, 163, 56);
     box-shadow: 0 7px 0 rgb(202, 145, 22);
     animation: fade-in 1.3s ease;
+    margin-bottom: 1rem;
 
 }
 
@@ -107,6 +108,30 @@ a,button{
     transform: translateY(4px);
 
 }
+
+.ranking{
+    border: 3px rgb(60, 255, 118) solid;
+    background-color: rgb(61, 196, 56);
+    box-shadow: 0 7px 0 rgb(22, 202, 46);
+    animation: fade-in 1.7s ease;
+    margin-bottom: 1rem;
+
+}
+.ranking:hover{
+
+    box-shadow: 0 5px 0 rgb(22, 202, 46);
+    transform: translateY(2px);
+
+}
+.ranking:active{
+
+    box-shadow: 0 0px 0 rgb(22, 202, 46),
+    inset 0 2px 3px rgba(0, 0, 0, 0.445),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.445);
+    transform: translateY(4px);
+
+}
+
 
 .exit{
     border: 3px rgb(255, 60, 60) solid;

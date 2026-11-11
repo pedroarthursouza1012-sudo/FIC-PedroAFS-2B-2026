@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking | NovaDex</title>
+    <link rel="stylesheet" href="ranking.css">
+</head>
+<body>
+
+    <header class="ranking-header">
+        <button id="back">Voltar</button>
+        <h1>RANKING NOVADEX</h1>
+        <p>Os melhores treinadores da região!</p>
+    </header>
+
+    <main>
+        <section id="podio" class="podio"></section>
+
+        <section class="classificacao">
+            <h2>Classificação geral</h2>
+            <div id="listaRanking"></div>
+        </section>
+
+        <p id="mensagem"></p>
+
+        <button id="btnAtualizar">Atualizar ranking</button>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="supabase.js"></script>
+    <script src="ranking.js"></script>
+
+</body>
+</html>

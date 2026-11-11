@@ -1,0 +1,351 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: #080D1B;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Space Grotesk", sans-serif;
+    color: white;
+    overflow-x: hidden;
+    padding: 2rem 1rem;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            rgba(8, 13, 27, 0.45),
+            rgba(8, 13, 27, 0.88)
+        ),
+        url("img/1358522.png") center / cover no-repeat;
+    filter: saturate(1.3) brightness(0.8) blur(2px);
+}
+
+/* CABEÇALHO */
+
+.ranking-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+    margin: 1rem auto 3rem;
+}
+
+.ranking-header h1 {
+    font-family: "Press Start 2P", cursive;
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    line-height: 1.7;
+    color: #FFCA02;
+    text-shadow: 4px 4px 0 #000;
+}
+
+.ranking-header p {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #f1f7f8;
+}
+
+.ranking-header button {
+    align-self: flex-start;
+}
+
+/* BOTÕES */
+
+button {
+    padding: .8rem 1.2rem;
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    background: #FFCA02;
+    border: 3px solid black;
+    box-shadow: 5px 5px 0 black;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+button:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 black;
+}
+
+button:active {
+    transform: translate(5px, 5px);
+    box-shadow: none;
+}
+
+/* CONTEÚDO */
+
+main {
+    width: min(100%, 1000px);
+    margin: auto;
+}
+
+/* PÓDIO */
+
+.podio {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 1rem;
+    margin: 3rem auto 5rem;
+    min-height: 260px;
+}
+
+.podio-card {
+    width: min(30%, 220px);
+    min-height: 180px;
+    padding: 1rem .5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: .8rem;
+    text-align: center;
+
+    color: black;
+    background: #5682E0;
+    border: 4px solid black;
+    box-shadow: 8px 8px 0 black;
+
+    animation: entrada .6s ease both;
+}
+
+.podio-card.primeiro {
+    min-height: 250px;
+    background: #FFCA02;
+}
+
+.podio-card.segundo {
+    min-height: 210px;
+    background: #C7D1DD;
+}
+
+.podio-card.terceiro {
+    min-height: 180px;
+    background: #D98B50;
+}
+
+.podio-posicao {
+    font-family: "Press Start 2P", cursive;
+    font-size: 1.5rem;
+}
+
+.podio-card h3 {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.podio-card p {
+    font-weight: 700;
+}
+
+.podio-card .pontuacao {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* CLASSIFICAÇÃO */
+
+.classificacao {
+    padding: 1.5rem;
+    margin: 2rem auto;
+    background: #FCC54F;
+    color: black;
+    border: 4px solid black;
+    box-shadow: 12px 12px 0 black;
+}
+
+.classificacao h2 {
+    font-family: "Press Start 2P", cursive;
+    font-size: 1rem;
+    line-height: 1.8;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.item-ranking {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    margin-bottom: .8rem;
+
+    background: #5682E0;
+    border: 3px solid black;
+    box-shadow: 5px 5px 0 black;
+    color: black;
+
+    animation: entrada .4s ease both;
+}
+
+.item-ranking:last-child {
+    margin-bottom: 0;
+}
+
+.item-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.item-posicao {
+    font-family: "Press Start 2P", cursive;
+    font-size: .85rem;
+    min-width: 35px;
+}
+
+.item-nome {
+    font-size: 1rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.item-pokemon {
+    font-size: .8rem;
+    font-weight: 600;
+    margin-top: .3rem;
+}
+
+.item-pontos {
+    font-size: 1.1rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* MENSAGENS */
+
+#mensagem {
+    text-align: center;
+    margin: 1.5rem;
+    font-weight: 600;
+    color: white;
+}
+
+#btnAtualizar {
+    display: block;
+    margin: 2rem auto;
+    background: #A5ED56;
+}
+
+/* ANIMAÇÃO */
+
+@keyframes entrada {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+    body {
+        padding: 1rem .7rem;
+    }
+
+    .ranking-header {
+        margin-bottom: 2rem;
+    }
+
+    .podio {
+        gap: .5rem;
+        min-height: 200px;
+        margin: 2rem auto 3rem;
+    }
+
+    .podio-card {
+        width: 32%;
+        padding: .6rem .3rem;
+        gap: .5rem;
+    }
+
+    .podio-card.primeiro {
+        min-height: 200px;
+    }
+
+    .podio-card.segundo {
+        min-height: 170px;
+    }
+
+    .podio-card.terceiro {
+        min-height: 145px;
+    }
+
+    .podio-posicao {
+        font-size: 1rem;
+    }
+
+    .podio-card h3 {
+        font-size: .8rem;
+    }
+
+    .podio-card .pontuacao {
+        font-size: .9rem;
+    }
+
+    .classificacao {
+        padding: .8rem;
+        box-shadow: 7px 7px 0 black;
+    }
+
+    .classificacao h2 {
+        font-size: .8rem;
+    }
+
+    .item-ranking {
+        padding: .7rem;
+        gap: .5rem;
+        box-shadow: 3px 3px 0 black;
+    }
+
+    .item-info {
+        gap: .5rem;
+    }
+
+    .item-posicao {
+        font-size: .7rem;
+        min-width: 25px;
+    }
+
+    .item-nome {
+        font-size: .85rem;
+    }
+
+    .item-pokemon {
+        font-size: .7rem;
+    }
+
+    .item-pontos {
+        font-size: .85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
