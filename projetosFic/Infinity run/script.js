@@ -724,6 +724,10 @@ async function salvarRecorde() {
 
     const nomePokemon = pokemon?.nome || pokemon?.name || null;
 
+    console.log("Nome:", nomeJogador);
+    console.log("Pontuação:", pontos);
+    console.log("Supabase:", window.supabaseNovaDex);
+
     const { error } = await window.supabaseNovaDex
         .rpc("salvar_recorde", {
             p_nome: nomeJogador.trim(),

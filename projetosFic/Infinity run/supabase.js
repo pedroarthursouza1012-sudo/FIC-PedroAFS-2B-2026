@@ -5,3 +5,6 @@ window.supabaseNovaDex = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
+
+console.log("URL:", SUPABASE_URL);
+console.log("Cliente:", window.supabaseNovaDex);
