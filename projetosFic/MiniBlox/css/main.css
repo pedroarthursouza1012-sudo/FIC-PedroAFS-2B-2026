@@ -1,0 +1,103 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+@keyframes fade-in{
+    0%{
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100%{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+html, body {
+    overflow-x: hidden;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #f5f0e8;
+
+    background-image:
+        radial-gradient(rgba(255, 255, 255, 0.35) 2px, transparent 2px),
+        url("../assets/1134126.png");
+    background-size: 26px 26px, cover;
+    background-position: 0 0, center;
+    background-repeat: repeat, no-repeat;
+
+    font-family: "Space Grotesk", sans-serif;
+}
+
+/* HEADER */
+
+.logo {
+    display: block;
+    width: 400px;
+    max-width: 90%;          /* não estoura em telas pequenas */
+    margin: 0px auto 0;     /* "auto" nas laterais centraliza */
+    animation: fade-in .6s ease forwards;
+
+}
+header {
+    padding: 1rem;
+    border: 3px solid;
+    border-radius: 15px;
+    box-shadow: 9px 9px 0 black;
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    margin: 1rem auto;
+    background: rgb(117, 227, 255);
+    animation: fade-in .6s ease forwards;
+}
+
+
+/* LINKS */
+
+.links {
+    display: flex;
+    margin: auto 0;
+    text-align: center;
+    gap: 20px;
+}
+
+.links a {
+    border: 2px solid black;
+    padding: .5rem;
+    color: black;
+    text-decoration: none;
+    box-shadow: 0 5px 0 black;
+    transition: .2s ease;
+    font-weight: bold;
+    color: rgb(0, 0, 0);
+    border-radius: 10px;
+}
+
+.links a:hover {
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 black;
+}
+
+.links a:active {
+    transform: translateY(5px);
+    box-shadow: 0 0 0 black;
+}
+
+.links :nth-child(1){
+    background-color: rgb(255, 112, 112);
+}
+.links :nth-child(2){
+    background-color: rgb(187, 255, 98);
+}
+.links :nth-child(3){
+    background-color: rgb(255, 239, 91);
+}
+.links :nth-child(4){
+    background-color: rgb(255, 255, 255);
+}
