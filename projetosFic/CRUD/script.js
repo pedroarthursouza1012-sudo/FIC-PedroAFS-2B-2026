@@ -13,8 +13,6 @@
     const introVideo = document.getElementById("introVideo");
     const site = document.querySelector(".site");
 
-    
-    
     const telaIdentificacao = document.getElementById("telaIdentificacao");
     const inputNome = document.getElementById("nomeJogador");
     const btnIdentificar = document.getElementById("btnIdentificar");
